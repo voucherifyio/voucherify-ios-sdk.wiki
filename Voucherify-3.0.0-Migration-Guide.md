@@ -15,4 +15,25 @@ Voucherify 3.0.0 officially supports iOS 9+, Xcode 10 and Swift 4.2.
 Voucherify 3.0.0 contains some breaking API changes to the foundational classes of validations and redemptions. It is really important to understand how these changes affect the common usage patterns.
 
 ### Validations
+For those wishing to validate a voucher, you'll need to skip `vouchers()` method on voucherify client object and call voucher's validation methods on `validations` field.
+
+#### Instead
+```swift
+client.vouchers().validations().validateVoucher(...) {}
+```
+#### Use
+```swift
+client.validations.validateVoucher(...) {}
+```
+
 ### Redemptions
+For those wishing to redeem a voucher, you'll need to skip `vouchers()` method on voucherify client object and call voucher's redeem methods on `redemptions` field.
+
+#### Instead
+```swift
+client.vouchers().redeemptions().redeem(...) {}
+```
+#### Use
+```swift
+client.redemptions.redeem(...) {}
+```
